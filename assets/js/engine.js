@@ -153,8 +153,39 @@ async function init() {
   const COPIES = 5;
   for (let c = 0; c < COPIES; c++) items.forEach((p, i) => {
     const el = document.createElement('span'); el.className = 'strip__item'; el.dataset.i = i; el.textContent = p.name;
+    el.addEventListener('click', () => openProduct(i));
     track.appendChild(el);
   });
+  /* clicking a bake: centre box opens its panel, side boxes spin the carousel to them */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let downX = 0, downY = 0;
+  const goTo = idx => {
+    const curStep = Math.round(idxCur);
+    let target = idx + N * Math.round((curStep - idx) / N);
+    window.scrollTo({ top: (460 + target * STEP_VH) * VH() / 100, behavior: 'smooth' });
+  };
+  renderer.domElement.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+  const openProduct = idx => { location.href = 'product.html?p=' + items[idx].id + '&from=' + setName; };
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 8) return;
+    const sNow = cur / VH() * 100;
+    if (sNow < 440) return;
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const hits = ray.intersectObjects(boxes.filter(g => g.visible).map(g => g.userData.mesh));
+    if (!hits.length) return;
+    openProduct(boxes.findIndex(g => g.userData.mesh === hits[0].object));
+  });
+  /* arrow keys step the carousel, like the reference */
+  addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const sNow = target / VH() * 100;
+    if (sNow < 440) return;
+    const dir = e.key === 'ArrowRight' ? 1 : -1;
+    const step = Math.round((sNow - 460) / STEP_VH) + dir;
+    window.scrollTo({ top: (460 + step * STEP_VH) * VH() / 100, behavior: 'smooth' });
+  });
+
   const stripEl = document.getElementById('strip');
   /* measured centre of each item in the middle copy — names vary in width */
   let centers = [], allCenters = [];
