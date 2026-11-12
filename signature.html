@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signature Bakes | Queen's Bakery</title>
+<meta name="description" content="Queen's Bakery 皇后餅家 — Los Angeles Chinatown since 1961. Famous rice puffs, almond cookies, mooncakes and custom cakes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-set="signature">
+<h1 hidden>The Original Chinatown Rice Puffs | Queen's Bakery</h1>
+
+<div id="loader"><span id="loadPct">0%</span></div>
+<div id="gl" aria-hidden="true"></div>
+
+<div id="fallback" hidden>
+  <div>
+    <img src="assets/img/box.jpg" alt="Queen's Bakery rice puff box">
+    <p><strong>Queen's Bakery 皇后餅家</strong> — Chinatown, Los Angeles, since 1961. This experience needs WebGL; the bakes are all here in the shop window instead: rice puffs, almond cookies, mooncakes, cream puffs and custom cakes, fresh daily 8:30 AM – 6:30 PM at 809 N Broadway.</p>
+  </div>
+</div>
+
+<header class="header">
+  <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+  <a class="logo" href="index.html" aria-label="Queen's Bakery — Home">
+    <span class="logo__word">QUEEN'S</span><br>
+    <span class="logo__sub">BAKERY · LOS ANGELES</span>
+  </a>
+</header>
+
+<nav id="menu" aria-label="Menu">
+  <div class="menu__bg"></div>
+  <div class="menu__panel">
+    <button class="menu__close" id="menuClose" aria-label="Close menu">✕</button>
+    <div class="menu__main">
+      <button id="colBtn">Collections <span>+</span></button>
+      <a href="story.html">Our Story</a>
+      <a href="https://www.instagram.com/queensbakeryla/" target="_blank" rel="noopener">Socials</a>
+      <a href="story.html#press">Press &amp; Events</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Queen%27s+Bakery+809+N+Broadway+Los+Angeles" target="_blank" rel="noopener">Locations</a>
+      <a href="mailto:queensbakery.onlinesales@gmail.com?subject=Careers%20at%20Queen%27s%20Bakery">Careers</a>
+      <a href="faqs.html">FAQs</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="menu__sub">
+      <a href="signature.html">Signature Bakes</a>
+      <a href="after-dark.html">After Dark</a>
+      <a href="gifting.html">Gifting &amp; Sharing</a>
+      <a href="seasonal.html">Seasonal Specials</a>
+    </div>
+  </div>
+</nav>
+
+<div id="strip" aria-hidden="true"><div id="stripTrack"></div></div>
+
+<aside id="cookie" aria-label="Cookie notice">
+  <p>We use cookies to improve your browsing experience, analyse site traffic, and personalise content. By clicking ‘Allow All,’ you consent to our use of cookies.</p>
+  <div class="cookie__row">
+    <button id="cookieAll">ALLOW ALL</button>
+    <button id="cookieCustom">CUSTOMIZE</button>
+  </div>
+  <div class="cookie__opts">
+    <div class="cookie__opt">ADVERTISING COOKIES <label class="switch"><input type="checkbox" id="ckAdv"><i></i></label></div>
+    <div class="cookie__opt">ANALYTICS COOKIES <label class="switch"><input type="checkbox" id="ckAna"><i></i></label></div>
+    <button id="cookieSubmit">SUBMIT MY CHOICES</button>
+  </div>
+</aside>
+
+<div id="news" role="dialog" aria-label="Newsletter">
+  <div class="news__card">
+    <button class="news__close" id="newsClose" aria-label="Close">✕</button>
+    <div class="news__body" id="newsBody">
+      <h3>Join the Queen's club</h3>
+      <p>Sign up and get 10% off your first online order.</p>
+      <form class="news__form" id="newsForm">
+        <input type="email" required placeholder="Email address" aria-label="Email address">
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+      <button class="news__no" id="newsNo">NO THANKS, I'D RATHER PAY FULL PRICE.</button>
+    </div>
+    <div class="news__img"><img src="assets/img/box.jpg" alt="A box of Queen's Bakery rice puffs"></div>
+  </div>
+</div>
+
+<div id="spacer"></div>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/engine.js"></script>
+</body>
+</html>
